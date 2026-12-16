@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CM KAMAL YOJANA – जानकारी फॉर्म</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#172033}
+.wrap{max-width:620px;margin:24px auto;padding:16px}.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 28px #15294b18}
+h1{font-size:24px;margin:0 0 8px;color:#123c72}.sub{color:#526078;line-height:1.5;font-size:14px}
+.notice{background:#fff6df;border-left:4px solid #d99b17;padding:12px;border-radius:8px;font-size:13px;line-height:1.5;margin:16px 0}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd4e1;border-radius:9px;font-size:16px;background:white}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#16834a;color:white;font-size:17px;font-weight:700;margin-top:20px;cursor:pointer}
+.small{font-size:12px;color:#68758a;line-height:1.5;margin-top:12px}.req{color:#c22}.foot{text-align:center;font-size:12px;color:#64748b;margin-top:16px}
+</style>
+</head>
+<body><main class="wrap"><section class="card">
+<h1>CM KAMAL YOJANA</h1>
+<p class="sub"><b>प्रारंभिक जानकारी फॉर्म</b><br>अपनी जानकारी भरें। सबमिट करने पर WhatsApp खुलेगा; जानकारी भेजने के लिए आपको वहाँ <b>Send</b> दबाना होगा।</p>
+<div class="notice"><b>जरूरी सूचना:</b> यह केवल जानकारी एकत्र करने का फॉर्म है, सरकारी आवेदन नहीं। सरकारी आवेदन केवल आधिकारिक पोर्टल पर करें। इस फॉर्म में आधार नंबर, बैंक खाता या OTP न भरें।</div>
+<form id="f">
+<label>महिला आवेदिका का पूरा नाम <span class="req">*</span></label><input name="नाम" required maxlength="80" autocomplete="name">
+<label>उम्र (वर्ष) <span class="req">*</span></label><input name="उम्र" type="number" min="18" max="100" required>
+<label>मोबाइल नंबर <span class="req">*</span></label><input name="मोबाइल" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10 अंकों का नंबर">
+<label>जिला <span class="req">*</span></label><input name="जिला" required value="उन्नाव">
+<label>तहसील</label><input name="तहसील">
+<label>ब्लॉक / नगर क्षेत्र</label><input name="ब्लॉक/नगर">
+<label>गांव / वार्ड / मोहल्ला <span class="req">*</span></label><input name="गांव/वार्ड" required>
+<label>वैवाहिक स्थिति</label><select name="वैवाहिक स्थिति"><option>चुनें</option><option>विवाहित</option><option>अविवाहित</option><option>विधवा</option><option>अन्य</option></select>
+<label>सामाजिक श्रेणी</label><select name="श्रेणी"><option>चुनें</option><option>सामान्य</option><option>OBC</option><option>SC</option><option>ST</option><option>अन्य</option></select>
+<label>मतदाता सूची में नाम है?</label><select name="मतदाता सूची"><option>चुनें</option><option>हाँ</option><option>नहीं</option><option>पता नहीं</option></select>
+<label>कौन-सा स्वरोजगार / काम शुरू करना चाहती हैं?</label><select name="प्रस्तावित काम"><option>चुनें</option><option>सिलाई / बुटीक</option><option>ब्यूटी पार्लर</option><option>दुकान / खुदरा व्यापार</option><option>खाद्य / बेकरी</option><option>डेयरी / पशुपालन</option><option>हस्तशिल्प</option><option>सेवा कार्य</option><option>अन्य</option></select>
+<label>अन्य जानकारी (वैकल्पिक)</label><textarea name="अन्य जानकारी" rows="3" maxlength="500" placeholder="यहाँ अतिरिक्त जानकारी लिखें"></textarea>
+<label style="font-weight:400"><input type="checkbox" id="consent" required style="width:auto;margin-right:8px">मैं सहमति देती हूँ कि मेरी दी गई जानकारी WhatsApp के जरिए फॉर्म सहायता के लिए भेजी जाए।</label>
+<button type="submit">WhatsApp पर जानकारी भेजें</button>
+</form>
+<p class="small">कृपया केवल सही जानकारी दें। आवेदन की पात्रता और अंतिम स्वीकृति सरकार/आधिकारिक पोर्टल द्वारा तय होगी। किसी को OTP न बताएं और किसी अनधिकृत व्यक्ति को पैसे न दें।</p>
+</section><p class="foot">सहायता संपर्क: WhatsApp +91 8081192310</p></main>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+ e.preventDefault();
+ const f=e.currentTarget;
+ if(!f.reportValidity()) return;
+ const d=new FormData(f);
+ let msg='CM KAMAL YOJANA – प्रारंभिक जानकारी\\n\\n';
+ for(const [k,v] of d.entries()){ if(k!=='consent') msg+=k+': '+v+'\\n'; }
+ msg+='\\nयह जानकारी आवेदिका की सहमति से भेजी जा रही है।';
+ const url='https://wa.me/918081192310?text='+encodeURIComponent(msg);
+ window.location.href=url;
+});
+</script></body></html>
